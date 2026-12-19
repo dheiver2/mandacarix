@@ -4,6 +4,8 @@
 
 Versão 0.1.0 · Núcleo próprio em C e Assembly x86 · Interface local · Licença MIT
 
+**Experimente no navegador:** [huggingface.co/spaces/DHEIVER/mandacarix](https://huggingface.co/spaces/DHEIVER/mandacarix)
+
 Abra **Abrir.html** na pasta descompactada para executar o núcleo sem instalar nada. O emulador lê os mesmos bytes de inicialização da ISO. Os comandos e as tarefas rodam dentro do Mandacarix. O computador que o hospeda mantém seu sistema operacional.
 
 | Sistema | Inicializador recomendado para voz e modelos locais |
