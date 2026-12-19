@@ -1,0 +1,118 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta name="color-scheme" content="dark">
+  <title>Mandacarix • Terminal de agentes</title>
+  <link rel="stylesheet" href="web/style.css">
+  <script defer src="web/image.js"></script>
+  <script defer src="web/cpu.js"></script>
+  <script defer src="web/agents.js"></script>
+  <script defer src="web/voice.js"></script>
+  <script defer src="web/app.js"></script>
+</head>
+<body>
+<svg class="defs" aria-hidden="true" xmlns="http://www.w3.org/2000/svg"><defs>
+  <symbol id="i-brand" viewBox="0 0 32 32"><path d="M13 28V6a3 3 0 0 1 6 0v22M4 11v5q0 5 5 5h4M28 8v5q0 4-4 4h-5M7 28h18" stroke="currentColor" stroke-width="3.5" stroke-linejoin="round" stroke-linecap="round" fill="none"/></symbol>
+  <symbol id="i-terminal" viewBox="0 0 24 24"><path d="m5 6 6 6-6 6m8-1h6"/></symbol>
+  <symbol id="i-processos" viewBox="0 0 24 24"><path d="M2 12h5l3-9 4 18 3-9h5"/></symbol>
+  <symbol id="i-arquivos" viewBox="0 0 24 24"><path d="M3 6a2 2 0 0 1 2-2h5l3 3h6a2 2 0 0 1 2 2v9a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2zM3 10h18"/></symbol>
+  <symbol id="i-agentes" viewBox="0 0 24 24"><circle cx="12" cy="5" r="3"/><circle cx="5" cy="18" r="3"/><circle cx="19" cy="18" r="3"/><path d="m10 8-4 7m8-7 4 7M8 18h8"/></symbol>
+  <symbol id="i-ajuda" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M9 9a3 3 0 1 1 4.7 2.5Q12 12.6 12 14m0 3h.01"/></symbol>
+  <symbol id="i-mic" viewBox="0 0 24 24"><rect x="9" y="3" width="6" height="12" rx="3"/><path d="M5 11a7 7 0 0 0 14 0m-7 7v3m-3 0h6"/></symbol>
+  <symbol id="i-arrow" viewBox="0 0 24 24"><path d="M5 12h14m-6-6 6 6-6 6"/></symbol>
+  <symbol id="i-go" viewBox="0 0 24 24"><path d="M19 5v10H5m6-6-6 6 6 6"/></symbol>
+  <symbol id="i-cpu" viewBox="0 0 24 24"><rect x="5" y="5" width="14" height="14" rx="3"/><path d="M9 9h6v6H9zM9 2v3m6-3v3M9 19v3m6-3v3M2 9h3m-3 6h3m14-6h3m-3 6h3"/></symbol>
+</defs></svg>
+<header>
+  <div class="logo"><svg><use href="#i-brand"/></svg>Mandacarix <span>0.1.0</span></div>
+  <div class="topmeta"><span class="led"></span><span id="boot">Iniciando núcleo</span><time id="clock"></time></div>
+</header>
+<main>
+  <nav id="nav" aria-label="Espaços de trabalho">
+    <button data-view="terminal" aria-pressed="true" title="Terminal"><svg><use href="#i-terminal"/></svg>Terminal</button>
+    <button data-view="processos" aria-pressed="false" title="Processos"><svg><use href="#i-processos"/></svg>Tarefas</button>
+    <button data-view="arquivos" aria-pressed="false" title="Arquivos"><svg><use href="#i-arquivos"/></svg>Arquivos</button>
+    <button data-view="agentes" aria-pressed="false" title="Agentes"><svg><use href="#i-agentes"/></svg>Agentes</button>
+    <button data-view="ajuda" aria-pressed="false" title="Comandos e ajuda"><svg><use href="#i-ajuda"/></svg>Ajuda</button>
+  </nav>
+  <section class="work" aria-label="Espaço do desenvolvedor">
+    <div class="titlebar">
+      <div class="tab"><svg><use id="tab-icon" href="#i-terminal"/></svg><span id="title">dev@mandacarix</span></div>
+      <span id="cwd">/home/dev</span>
+      <button id="wipe" title="Limpar a tela (Ctrl+L)">Limpar</button>
+    </div>
+    <div id="screen" tabindex="0">
+      <div id="welcome">
+        <div class="command"><b>dev</b><i>@</i><b>mandacarix</b><span>:~$</span> neofetch</div>
+        <div class="fetch">
+          <svg class="pixel" viewBox="0 0 54 49" role="img" aria-label="Mandacaru em pixel art sob o sol" shape-rendering="crispEdges">
+            <path fill="#ffae61" d="M35 4h8v2h4v3h2v3h2v8h-2v3h-2v3h-4v2h-8v-2h-4v-3h-2v-3h-2v-8h2V9h2V6h4z"/>
+            <path fill="#f07f54" d="M27 17h24v2H27zm2 4h20v2H29zm3 4h14v1H32z"/>
+            <path fill="#297c62" d="M18 42V11h2V9h6v2h2v14h4v-8h2v-2h4v2h2v10h-2v3h-3v2h-7v10zM7 17h6v12h5v7h-7v-2H8v-3H6V19h1z"/>
+            <path fill="#74cc83" d="M18 42V11h2V9h5v33zM6 19h2v-2h4v12h2v2h4v3h-7v-2H8v-1H6zm22 7h5v-9h2v-2h3v12h-3v2h-7z"/>
+            <path fill="#ccfa84" d="M20 11h2v28h-2zM8 19h2v10H8zm26-2h2v7h-2z"/>
+            <path fill="#ffe694" d="M24 8V5h2V3h2v4h-2v2zm-3 0h-2V5h-2V3h3v2h1zm1-1V1h2v6z"/>
+            <path fill="#ea935d" d="M7 42h29v2H7zm4-2h5v2h-5zm18-1h5v3h-5zm9 3h6v2h-6zm-16 4h12v1H22zM3 46h11v1H3z"/>
+            <path fill="#acbbab" d="M1 10h5v1H1zm2-2h1v5H3zm41 25h5v1h-5zm2-2h1v5h-1z"/>
+          </svg>
+          <div class="sys"><strong>Mandacarix</strong><div class="minor">dev@mandacarix</div>
+            <dl>
+              <dt>Núcleo</dt><dd id="kernel">0.1.0 · x86</dd>
+              <dt>Shell</dt><dd>mxsh · português</dd>
+              <dt>Agentes</dt><dd>9 disponíveis</dd>
+              <dt>Volume</dt><dd>RAM · temporário</dd>
+            </dl>
+            <div class="swatches"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div>
+          </div>
+        </div>
+        <p>Digite um comando ou fale um objetivo.</p>
+        <p class="hint">Comece com <button data-cmd="help">help</button>, <button data-cmd="agent ls">agent ls</button> ou <button data-cmd="demo">demo</button>.</p>
+      </div>
+      <div id="log" role="log" aria-label="Saída do terminal"></div>
+      <div id="page" hidden></div>
+    </div>
+    <div id="confirm" hidden><span></span><button data-cmd="confirmar">Confirmar</button><button data-cmd="cancelar">Cancelar</button></div>
+    <form id="command">
+      <label for="input"><b>dev</b><span id="prompt">:~</span> $</label>
+      <input id="input" autocomplete="off" spellcheck="false" placeholder="Comando ou objetivo" maxlength="720" autofocus>
+      <button type="submit" title="Executar (Enter)" aria-label="Executar"><svg><use href="#i-go"/></svg></button>
+    </form>
+  </section>
+  <aside aria-label="Voz e modelos">
+    <section class="speech" data-mode="off" id="speech">
+      <div class="overline"><span>Controle por voz</span><kbd>F2</kbd></div>
+      <div id="bars" aria-hidden="true"></div>
+      <div id="status" role="status">Microfone desligado</div>
+      <div id="transcript"></div>
+      <button id="mic" aria-pressed="false"><svg><use href="#i-mic"/></svg><span>Ativar microfone</span></button>
+      <select id="engine" aria-label="Motor de reconhecimento">
+        <option value="browser">Fala do navegador</option>
+        <option value="device">Fala local do navegador</option>
+      </select>
+      <p class="privacy" id="privacy">O navegador pode enviar áudio ao provedor. O microfone só liga ao ativar.</p>
+    </section>
+    <section class="quick">
+      <div class="overline">Experimente dizer</div>
+      <button data-cmd="Crie o projeto Atlas e depois leia o arquivo principal">Crie o projeto Atlas e depois leia o arquivo principal<svg><use href="#i-arrow"/></svg></button>
+      <button data-cmd="Calcule a média de 18, 24 e 30">Calcule a média de 18, 24 e 30<svg><use href="#i-arrow"/></svg></button>
+      <button data-cmd="Mostrar processos">Mostrar processos<svg><use href="#i-arrow"/></svg></button>
+    </section>
+    <section class="model">
+      <div class="overline">Modelo de linguagem</div>
+      <select id="models" aria-label="Modelo de linguagem"><option value="">Somente agentes internos</option></select>
+      <button id="connect" data-cmd="listar modelos">Detectar Ollama local</button>
+      <p id="model-note" class="privacy"></p>
+    </section>
+  </aside>
+</main>
+<footer>
+  <span><svg><use href="#i-cpu"/></svg><span id="cpu">i386</span></span>
+  <span id="queue">Fila automática</span><span id="pids">0 tarefas</span>
+  <span id="steps">0 ciclos</span>
+  <span class="push">RAM temporária</span><button data-cmd="exportar arquivos">Exportar arquivos ↓</button>
+</footer>
+<noscript>Ative JavaScript para executar o emulador local.</noscript>
+</body>
+</html>
