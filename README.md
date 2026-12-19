@@ -14,6 +14,16 @@ Abra **Abrir.html** na pasta descompactada para executar o núcleo sem instalar 
 
 Os inicializadores procuram Python 3.10 ou superior. Sem ele, tentam abrir a versão básica. Consulte [LEIA-ME.md](LEIA-ME.md) para testar a voz, configurar o Whisper e selecionar um modelo do Ollama.
 
+## Telas
+
+| Início | Terminal e agentes |
+| --- | --- |
+| ![Tela inicial com neofetch](docs/telas/01-inicio.png) | ![Projeto Atlas criado e agente de dados calculando a média](docs/telas/02-terminal-agentes.png) |
+| **Tarefas** | **Arquivos** |
+| ![Fila de tarefas do escalonador](docs/telas/03-processos.png) | ![Volume temporário em RAM](docs/telas/04-arquivos.png) |
+| **Agentes** | **Ajuda** |
+| ![Nove papéis de agente](docs/telas/05-agentes.png) | ![Comandos e ajuda](docs/telas/06-ajuda.png) |
+
 ## Primeira tarefa
 
 Ative o microfone pelo botão ou pela tecla F2. Autorize o acesso e diga **“Crie o projeto Atlas e depois leia o arquivo principal”**. O agente de desenvolvimento verifica o espaço, cria a pasta e os arquivos em memória, confere o resultado e mostra o programa. Diga **“Exportar arquivos”** para guardar uma cópia em ZIP.
